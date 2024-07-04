@@ -1,11 +1,9 @@
 import React from "react";
-import ReactDOM from "react-dom";
-import "./index.css"; // Your Tailwind CSS styles
-import 'primereact/resources/themes/saga-blue/theme.css'; // PrimeReact theme
-import 'primereact/resources/primereact.min.css'; // PrimeReact CSS
-import 'primeicons/primeicons.css'; // PrimeIcons CSS
+import ReactDOM from "react-dom/client";
+import "./index.css";
 import App from "./App";
 import reportWebVitals from "./reportWebVitals";
+
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(<App />);

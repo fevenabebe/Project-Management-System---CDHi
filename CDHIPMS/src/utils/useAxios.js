@@ -5,9 +5,9 @@ import dayjs from "dayjs";
 import { useContext } from "react";
 import AuthContext from "../context/AuthContext";
 
-const baseURL = "http://213.55.79.201/api";
+const baseURL = "http://127.0.0.1:8000/api";
 
-
+//intercept all request and actualls only to send tothe server
 const useAxios = () => {
   const { authTokens, setUser, setAuthTokens } = useContext(AuthContext);
 

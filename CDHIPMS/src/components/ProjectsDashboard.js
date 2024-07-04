@@ -27,7 +27,6 @@ export default function ProjectsDashboard() {
         <div className="content-wrapper">
           {/* Main content */}
           <section className="content">
-            <h1>Projects List</h1>
             <div className="container-fluid">
               {/* Small boxes (Stat box) */}
               <div className="row">
