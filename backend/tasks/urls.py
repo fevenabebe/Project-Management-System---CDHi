@@ -21,12 +21,6 @@ urlpatterns = [
   path('api/download/<str:file_name>/', download_file, name='download_file'),
   path('api/task-attachments/', TaskCard_AttachmentListCreate.as_view(), name=' task-attachments-list-create'),
   path('api/task-attachments/<int:pk>/',TaskCard_AttachmentRetrieveUpdateDestroy.as_view(), name='task-attachments-detail'),
-  path('api/books/', BookListCreateView.as_view(), name='book-list'),
-  path('api/books/<int:pk>/', BookDetailView.as_view(), name='book-detail'),
-  path('api/issues/', IssueListCreateAPIView.as_view(), name='issue-list-create'),
-  path('api/issues/<int:pk>/', IssueRetrieveUpdateDestroyAPIView.as_view(), name='issue-detail'),
-  path('api/issue-replies/', IssueReplyCreateAPIView.as_view(), name='issue-reply-create'),
-  path('api/issue-replies/<int:pk>/', IssueReplyRetrieveUpdateDestroyAPIView.as_view(), name='issue-reply-detail'),
 
 ]
 

@@ -60,28 +60,3 @@ admin.site.register(Task_Member, TaskMemberAdmin)
 #     inlines = [TaskAssignmentInline]
 #     list_display = ('task', 'created_at', 'updated_at')
 
-
-class BookAdmin(admin.ModelAdmin):
-    list_display = [ 'title','author']
- 
-admin.site.register(Book,BookAdmin)   
-
-
-class AuthorAdmin(admin.ModelAdmin):
-    list_display = [ 'name','email']
- 
-admin.site.register(Author,AuthorAdmin)   
-
-class IssueAdmin(admin.ModelAdmin):
-    list_display = ['title', 'task', 'created_at', 'updated_at']
-    search_fields = ['title', 'task__task_name']
-    list_filter = ['task', 'created_at']
-
-admin.site.register(Issue, IssueAdmin)
-
-class IssueReplyAdmin(admin.ModelAdmin):
-    list_display = ['issue', 'user', 'reply_text', 'created_at']
-    search_fields = ['issue__title', 'user__username', 'reply_text']
-    list_filter = ['issue', 'created_at']
-
-admin.site.register(IssueReply, IssueReplyAdmin)

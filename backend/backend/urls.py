@@ -22,7 +22,8 @@ urlpatterns = [
     path("api/",include("api.urls")),
     path("",include("todolist.urls")),
     path("",include("projects.urls")),
-    path("",include("tasks.urls"))
+    path("",include("tasks.urls")),
+    path("", include('events.urls')),
 ]
 
 admin.site.index_title="CDHI-PMS"

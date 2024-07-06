@@ -19,7 +19,6 @@ class User(AbstractUser):
 
     def __str__(self) -> str:
         return self.username
-    
     # def profile(self):
     #     profile = Profile.objects.get(user=self)
 
@@ -62,7 +61,7 @@ class TeamMember(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     team = models.ForeignKey(Team, on_delete=models.CASCADE)
     role=models.CharField(max_length=200,null=True,blank=True,)
-    
+
     def __str__(self) -> str:
         return f'{self.user.first_name} - {self.team.name}'
     # You might have additional fields related to the membership, like role, join date, etc.

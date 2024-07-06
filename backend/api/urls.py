@@ -6,8 +6,7 @@ from api import serializer
 
 urlpatterns = [
     path("token/",views.MyTokenObtainPairView.as_view()),
-    path('token/refresh/', TokenRefreshView.as_view(),
-    name='token_refresh'),
+    path('token/refresh/', TokenRefreshView.as_view(),name='token_refresh'),
     path("register/",views.RegisterView.as_view()),
     path("dashboard/",views.dashboard),
     path("test/",views.testEndPoint,name='test'),

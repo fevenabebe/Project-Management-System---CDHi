@@ -88,37 +88,5 @@ class TaskCard_Attachment (models.Model):
    created_at = models.DateTimeField(auto_now_add=True)
    updated_at = models.DateTimeField(auto_now=True)
 
-class Author(models.Model):
-       name = models.CharField(max_length=100)
-       email = models.EmailField()
 
-       def __str__(self):
-           return self.name
-
-class Book(models.Model):
-       title = models.CharField(max_length=100)
-       author = models.ForeignKey(Author, related_name='books', on_delete=models.CASCADE)
-       published_date = models.DateField()
-
-       def __str__(self):
-           return self.title
-       
-class Issue(models.Model):
-    title = models.CharField(max_length=150)
-    description = models.TextField(blank=True, null=True)
-    task = models.ForeignKey(Task_card, on_delete=models.CASCADE)
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
-
-    def __str__(self):
-        return self.title
-
-class IssueReply(models.Model):
-    issue = models.ForeignKey(Issue, on_delete=models.CASCADE, related_name='replies')
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
-    reply_text = models.TextField()
-    created_at = models.DateTimeField(auto_now_add=True)
-
-    def __str__(self):
-        return f"Reply to '{self.issue.title}' by {self.user.username}"
 

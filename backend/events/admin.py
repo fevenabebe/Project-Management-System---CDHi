@@ -8,3 +8,12 @@ class EventAdmin(admin.ModelAdmin):
 admin.site.register(Event,EventAdmin)       
  
 
+class NotificationAdmin(admin.ModelAdmin):
+    list_display = ['event', 'user','message', 'icon', 'read', 'timestamp']
+    
+
+admin.site.register(Notification, NotificationAdmin)
+    
+    
+    
+        

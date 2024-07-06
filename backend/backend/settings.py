@@ -45,7 +45,7 @@ INSTALLED_APPS = [
     'corsheaders', #helps to cross communication with api outside others host
     'projects',
     'tasks',
-    'events'
+    'events',
 ]
 
 MIDDLEWARE = [

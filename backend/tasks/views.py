@@ -4,7 +4,6 @@ from rest_framework import status
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from django.http import Http404
-from rest_framework.permissions import IsAuthenticated
 
 
 from .serializers import *
@@ -116,41 +115,3 @@ def download_file(request, file_name):
         # Add the URL of the file to the response
         response['File-URL'] = file_path
         return response
-class BookListCreateView(generics.ListCreateAPIView):
-       queryset = Book.objects.all()
-       serializer_class = BookSerializer
-
-class BookDetailView(generics.RetrieveUpdateDestroyAPIView):
-       queryset = Book.objects.all()
-       serializer_class = BookSerializer
-       
-class IssueListCreateAPIView(generics.ListCreateAPIView):
-    serializer_class = IssueSerializer
-
-    def get_queryset(self):
-        queryset = Issue.objects.all()
-        task_id = self.request.query_params.get('task', None)
-        if task_id:
-            queryset = queryset.filter(task_id=task_id)
-        return queryset
-
-class IssueRetrieveUpdateDestroyAPIView(generics.RetrieveUpdateDestroyAPIView):
-    queryset = Issue.objects.all()
-    serializer_class = IssueSerializer
-
-class IssueReplyCreateAPIView(generics.CreateAPIView):
-    queryset = IssueReply.objects.all()
-    serializer_class = IssueReplySerializer
-    permission_classes = [IsAuthenticated]
-
-    def post(self, request, *args, **kwargs):
-        issue_id = request.data.get('issue')
-        serializer = self.get_serializer(data=request.data)
-        if serializer.is_valid():
-            serializer.save(user=self.request.user)
-            return Response(serializer.data, status=status.HTTP_201_CREATED)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-        
-class IssueReplyRetrieveUpdateDestroyAPIView(generics.RetrieveUpdateDestroyAPIView):
-    queryset = IssueReply.objects.all()
-    serializer_class = IssueReplySerializer
