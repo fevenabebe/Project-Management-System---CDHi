@@ -15,17 +15,23 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path,include
+from django.urls import path, include
+from django.conf import settings
+from django.conf.urls.static import static
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path("api/",include("api.urls")),
-    path("protodolist/",include("todolist.urls")),
-    path("proproject/",include("projects.urls")),
-    path("protask/",include("tasks.urls")),
-    path("proevent/", include('events.urls')),
+    path("api/", include("api.urls")),
+    path("api/", include("todolist.urls")),
+    path("api/", include("projects.urls")),
+    path("api/", include("tasks.urls")),
+    path("api/", include('events.urls')),
 ]
 
-admin.site.index_title="CDHI-PMS"
-admin.site.site_header="CDHI-Project Management System"
-admin.site.site_title="CDHI-PMS"
+# Serve media files in development
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+admin.site.index_title = "CDHI-PMS"
+admin.site.site_header = "CDHI-Project Management System"
+admin.site.site_title = "CDHI-PMS"

@@ -5,8 +5,8 @@ from api.views import *
 
 
 urlpatterns = [
-  path('api/project/', ProjectListCreate.as_view(), name='project-list-create'),
-  path('api/project/<int:pk>/', ProjectRetrieveUpdateDestroy.as_view(), name='project-detail'),
-   path("api/teammembers/",TeamMemberListCreate.as_view()),
+  path('project/', ProjectListCreate.as_view(), name='project-list-create'),
+  path('project/<int:pk>/', ProjectRetrieveUpdateDestroy.as_view(), name='project-detail'),
+  path("teammembers/",TeamMemberListCreate.as_view()),
   
 ]
