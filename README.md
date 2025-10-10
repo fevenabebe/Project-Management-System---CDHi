@@ -9,7 +9,7 @@ Welcome to the Project Management System repository! This comprehensive tool is 
 - **Customizable Workflows**: Tailor project workflows to fit your specific needs and processes.<br>
 
 ## Technologies Used:
-- **Backend**: Django
+- **Backend**: Django 
 - **Frontend**: React, PrimeReact UI, TailwindCSS
 - **Database**: SQL database
 - **Version Control**: Git
